@@ -40,7 +40,7 @@ Oyunda toplam 24 koltuk (8 alan × 3 antrenör) ve 24 yetenek (6 dal × 4 yetene
 Toplam 2–3 dakika sürer.
 
 **1. Oyunda kariyerinin yedeğini al**
-Kariyerini aç. Kayıtlar ekranında **Dosyaya yedekle** seçeneğine bas ve dosyayı kolay bulacağın bir yere kaydet (örneğin Masaüstü). Dosyanın adı `WLF-Kulüp-tarih.wlf` gibi olur.
+Kariyerini aç. Ana menüden **Kaydedilen kariyerler** ekranına gir. "Sürmekte olan kariyer" satırındaki **Dosyaya yedekle** seçeneğine bas ve dosyayı kolay bulacağın bir yere kaydet (örneğin Masaüstü). Dosyanın adı `WLF-Kulüp-tarih.wlf` gibi olur.
 
 **2. Ayarlayıcıyı aç**
 https://emir-c4n.github.io/wlf-kariyer-ayarlayici/ adresini Chrome, Edge ya da Firefox'ta aç.
@@ -58,7 +58,13 @@ Sayıyı kutuya yazabilir ya da **−** ve **+** düğmelerini kullanabilirsin. 
 **Ayarlı yedeği indir** düğmesine bas. Dosya İndirilenler klasörüne aynı adla, sonuna `-ayarli` eklenerek iner.
 
 **6. Oyunda yükle**
-Kayıtlar ekranında **Dosyadan yükle** seçeneğine bas ve `…-ayarli.wlf` dosyasını seç. Kariyer **ayrı bir kayıt** olarak eklenir, eski kaydın olduğu gibi kalır. Yeni eklenen kaydı aç ve **Kariyerim → Teknik ekibim** ile **Kariyerim → Yetenekler** sekmelerinden kontrol et.
+Ana menüden **Kaydedilen kariyerler** ekranına gir. Sağ üstteki **Dosyadan yükle** seçeneğine bas ve `…-ayarli.wlf` dosyasını seç.
+
+**7. Yeni kaydı aç (bu adımı atlama)**
+Dosyadan yükleme kariyeri hemen açmaz, sadece **Kaydedilen kariyerler** listesine **yeni bir kayıt** olarak ekler. Bu kayıt aynı kulüp adıyla ve yeni bir saatle görünür. Yanındaki **Yükle** düğmesine bas. Bonus sadece bu yeni kayıtta var. Eski kaydın listede olduğu gibi kalır, onu açarsan bonusu göremezsin.
+
+**8. Kontrol et**
+**Kariyerim → Teknik ekibim**: "Başlangıç (geçmişin)" bonus kadar artmış, "En çok" 10 + bonus olmalı. **Kariyerim → Yetenekler**: boştaki puan bonus kadar artmış olmalı.
 
 **Geri almak istersen:** aynı adımları izle ve iki kartta da **Sıfırla**'ya bas ya da **Hepsini sıfırla** de. Kayıt oyunun kendi değerlerine döner. Eski kaydını hiç silmediysen onu da açabilirsin.
 
@@ -104,6 +110,7 @@ Onlar oyunda olduğu gibi kalır. Puan harcamazlar ve yetenek sınırına sayıl
 | "Yedek dosyasının kontrol kodu tutmuyor." | Dosya yarım inmiş ya da bozulmuş olabilir. Oyunda yeniden yedek al. |
 | "Bu kariyerde teknik ekip henüz kurulmamış." | Oyunda önce teknik ekibini kur, sonra yeniden yedek al. |
 | "Tarayıcın sıkıştırılmış dosyayı açamıyor." | Chrome, Edge ya da Firefox'un güncel sürümünü kullan. |
+| Bonus oyunda görünmüyor | Dosyadan yükledikten sonra listede yeni eklenen kaydı **Yükle** ile açtığından emin ol. Eski kayıtta bonus yoktur. |
 | Oyun dosyanın eski ya da yeni bir sürümle yapıldığını söylüyor | Oyunun güncel sürümünde yeni bir yedek al ve ayarlayıcıdan o dosyayı geçir. |
 
 Başka bir sorun yaşarsan bu sayfadaki **Issues** sekmesinden ya da Steam Atölyesi sayfasındaki yorumlardan yazabilirsin.
@@ -125,9 +132,9 @@ Merak edenler için:
 
 **WLF Career Tool:** gives your manager extra staff seats and skill points **on top of** what World League Football awards. Pick 0–14 of each, up to the full 24 seats and 24 skills. The game's own 10 seats and 10 skills are still earned as usual. Coach and skill effects are unchanged, only your manager is affected, and achievements stay on. Works on ongoing and new careers. Your file never leaves your computer.
 
-1. In game: Saves → **Back up to file**.
+1. In game: Saved careers → **Back up to file**.
 2. Open https://emir-c4n.github.io/wlf-kariyer-ayarlayici/ and drop the `.wlf` file on the page.
 3. Pick the bonuses and press the download button (*Ayarlı yedeği indir*).
-4. In game: **Load from file** and pick the `…-ayarli.wlf` file. It is added as a separate save.
+4. In game: Saved careers → **Load from file** and pick the `…-ayarli.wlf` file. It is added to the list as a separate save; press **Load** on that new save to open it (the bonus is only in the new save).
 
 For new careers you can also use the Steam Workshop mod **Teknik Ekip ve Yetenek Bonusu +3**.

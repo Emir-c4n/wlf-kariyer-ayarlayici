@@ -57,7 +57,7 @@
 
   <div id="drop" class="drop">
     <div><b>Yedek dosyanı buraya sürükle</b> ya da tıklayıp seç</div>
-    <small>Oyunda: Kayıtlar → <b>Dosyaya yedekle</b> ile aldığın <code>.wlf</code> dosyası</small>
+    <small>Oyunda: Kaydedilen kariyerler → <b>Dosyaya yedekle</b> ile aldığın <code>.wlf</code> dosyası</small>
     <input id="file" type="file" accept=".wlf,.json" class="hidden">
   </div>
   <div id="busy" class="busy hidden">Dosya okunuyor…</div>
@@ -268,7 +268,7 @@ $("save").addEventListener("click", async ()=>{
     const name = S.file.name.replace(/\.wlf$/i,"").replace(/-ayarli$/,"") + "-ayarli.wlf";
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 30000);
-    $("done").innerHTML = `<b>${esc(name)}</b> indirildi.<ol><li>Oyunda Kayıtlar ekranında <b>Dosyadan yükle</b> de ve bu dosyayı seç.</li><li>Kariyer ayrı bir kayıt olarak eklenir, eski kaydın olduğu gibi kalır.</li><li>Kariyerim → Teknik ekibim ve Yetenekler sekmesinden kontrol et.</li></ol>`;
+    $("done").innerHTML = `<b>${esc(name)}</b> indirildi.<ol><li>Oyunda <b>Kaydedilen kariyerler</b> ekranına gir ve <b>Dosyadan yükle</b> de, bu dosyayı seç.</li><li>Kariyer listeye <b>yeni bir kayıt</b> olarak eklenir (aynı kulüp, yeni saat). O kaydın yanındaki <b>Yükle</b>'ye bas. Bonus sadece bu yeni kayıtta var, eski kaydın olduğu gibi kalır.</li><li>Kariyerim → Teknik ekibim ve Yetenekler sekmelerinden kontrol et.</li></ol>`;
     $("done").classList.remove("hidden");
   }catch(err){ showError("Yedek hazırlanamadı: " + (err.message||err)); }
   finally{ btn.disabled = false; btn.textContent = "Ayarlı yedeği indir"; }
