@@ -124,7 +124,7 @@ Merak edenler için:
 - Yedek dosyası (`.wlf`), gzip ile sıkıştırılmış bir JSON'dur. Oyun, dosyanın bozulmadığını CRC32 tabanlı bir kontrol koduyla doğrular.
 - Ayarlayıcı teknik direktörün başlangıç koltuk ve yetenek puanına bonusu ekler. Kariyerin kendi kurallarındaki tavanı da aynı miktarda yükseltir (`crew.cap`, `skills.cap`), böylece oyunun kendi 10'u korunur. Ardından kontrol kodunu yeniden hesaplar.
 - Atölye modu, oyunun resmi mod sistemindeki `rules/crew.json` ve `rules/skills.json` dosyalarıyla aynı değerleri yeni kariyere uygular.
-- World League Football 1.4.0-6 sürümüyle (17 Aralık 2026 güncellemesi dahil) test edildi. Oyun güncellendikçe kontrol edilir.
+- World League Football 1.4.0-6 sürümüyle (16 Aralık 2026 güncellemesi dahil) test edildi. Oyun güncellendikçe kontrol edilir.
 
 ---
 
