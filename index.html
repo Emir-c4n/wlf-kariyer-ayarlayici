@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>WLF Kariyer Ayarlayıcı — Teknik Ekip ve Yetenek</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{--bg:#14171b;--panel:#1d2127;--panel2:#252a31;--line:#323842;--fg:#e6e8eb;--dim:#969ca5;--acc:#4ade80;--acc2:#166534;--warn:#f59e0b;--bad:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  h1 .dot{width:12px;height:12px;border-radius:3px;background:var(--acc)}
+  .sub{color:var(--dim);margin:0 0 22px}
+  .drop{border:2px dashed var(--line);border-radius:14px;padding:38px 20px;text-align:center;background:var(--panel);cursor:pointer;transition:.15s}
+  .drop.over,.drop:hover{border-color:var(--acc);background:#1b2620}
+  .drop b{color:var(--acc)}
+  .drop small{display:block;color:var(--dim);margin-top:8px}
+  .hidden{display:none!important}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;color:var(--dim)}
+  .chip b{color:var(--fg);font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+  .big{font-size:40px;font-weight:700;line-height:1}
+  .big span{font-size:16px;color:var(--dim);font-weight:500}
+  .bar{height:8px;border-radius:6px;background:#0f1215;margin:12px 0 14px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .2s}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .step{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .step button{background:none;border:0;color:var(--fg);font-size:20px;width:40px;height:38px;cursor:pointer}
+  .step button:disabled{color:#4a515b;cursor:default}
+  .step input{width:62px;text-align:center;font-weight:700;font-size:17px;color:var(--acc);background:none;border:0;outline:none;font-family:inherit}
+  .step input::-webkit-inner-spin-button{display:none}
+  .btn{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer}
+  .btn:hover{border-color:var(--dim)}
+  .btn.main{background:var(--acc2);border-color:var(--acc);font-weight:600;padding:11px 20px;font-size:15px}
+  .btn.main:disabled{opacity:.5;cursor:default}
+  .note{color:var(--dim);font-size:13px;margin-top:12px}
+  .warn{background:#2a2213;border:1px solid #5c4813;color:#f6d38b;border-radius:10px;padding:10px 14px;font-size:14px;margin:14px 0}
+  .warn label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+  .err{background:#2a1515;border:1px solid #6b2525;color:#fca5a5;border-radius:10px;padding:10px 14px;margin:14px 0}
+  .ok{background:#13261a;border:1px solid #1f5c33;color:#a7f3c0;border-radius:10px;padding:12px 14px;margin:14px 0}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+  .spacer{flex:1}
+  ol{color:var(--dim);padding-left:20px;margin:8px 0 0}
+  ol b{color:var(--fg)}
+  .busy{color:var(--dim);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="dot"></span>WLF Kariyer Ayarlayıcı</h1>
+  <p class="sub">Teknik direktörüne oyunun verdiklerinin <b>üstüne</b> ekstra teknik ekip koltuğu ve yetenek puanı verir. Oyunun kendi 10 koltuğu ve 10 yeteneği aynen kazanılmaya devam eder, bonus onları yemez. Sadece senin hocanı etkiler, başarımları kapatmaz. Dosyan bilgisayarından hiçbir yere gönderilmez.</p>
+
+  <div id="drop" class="drop">
+    <div><b>Yedek dosyanı buraya sürükle</b> ya da tıklayıp seç</div>
+    <small>Oyunda: Kayıtlar → <b>Dosyaya yedekle</b> ile aldığın <code>.wlf</code> dosyası</small>
+    <input id="file" type="file" accept=".wlf,.json" class="hidden">
+  </div>
+  <div id="busy" class="busy hidden">Dosya okunuyor…</div>
+  <div id="error" class="err hidden"></div>
+
+  <div id="ui" class="hidden">
+    <div class="meta" id="meta"></div>
+    
+    <div class="grid">
+      <div class="card">
+        <h2>Teknik ekip</h2>
+        <div class="big" id="crewBig">0<span> / 10</span></div>
+        <div class="bar"><i id="crewBar"></i></div>
+        <div class="row">
+          <span>Bonus koltuk</span>
+          <div class="step"><button id="crewMinus">−</button><input id="crewOut" type="number" min="0" max="14" value="0"><button id="crewPlus">+</button></div>
+          <button class="btn" id="crewReset">Sıfırla</button>
+          <button class="btn" id="crewMax">Max (24)</button>
+        </div>
+        <div class="note" id="crewNote"></div>
+      </div>
+      <div class="card">
+        <h2>Yetenek puanı</h2>
+        <div class="big" id="skillBig">0<span> kazanılan</span></div>
+        <div class="bar"><i id="skillBar"></i></div>
+        <div class="row">
+          <span>Bonus puan</span>
+          <div class="step"><button id="skillMinus">−</button><input id="skillOut" type="number" min="0" max="14" value="0"><button id="skillPlus">+</button></div>
+          <button class="btn" id="skillReset">Sıfırla</button>
+          <button class="btn" id="skillMax">Max (24)</button>
+        </div>
+        <div class="note" id="skillNote"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="allReset">Hepsini sıfırla</button>
+      <button class="btn" id="allMax">Hepsini fulle</button>
+      <span class="spacer"></span>
+      <button class="btn main" id="save">Ayarlı yedeği indir</button>
+    </div>
+    <div id="done" class="ok hidden"></div>
+  </div>
+  <p class="note" style="margin-top:28px">Sürüm 1.0 · World League Football 1.4.0 ile test edildi · <a href="https://github.com/Emir-c4n/wlf-kariyer-ayarlayici#readme" target="_blank" rel="noopener" style="color:var(--acc)">Nasıl kullanılır ve sık sorulan sorular</a></p>
+</div>
+
+<script>
+"use strict";
+// Oyunun varsayılanları (World League Football 1.4.0): geçmişe göre başlangıç
+const CREW_START  = {NONE:3, LOWER:4, PRO:5, INTERNATIONAL:6};
+const SKILL_START = {NONE:3, LOWER:2, PRO:1, INTERNATIONAL:0};
+const CREW_CAP = 10, SKILL_CAP = 10, PER_AREA = 3, AREAS = 8, BRANCHES = 6, PER_BRANCH = 4;
+// En yüksek bonus: oyundaki tüm yerler dolacak kadar (8 alan x 3 = 24 koltuk, 6 dal x 4 = 24 yetenek)
+const CREW_MAX_EXTRA  = AREAS*PER_AREA - CREW_CAP;      // 14
+const SKILL_MAX_EXTRA = BRANCHES*PER_BRANCH - SKILL_CAP; // 14
+const BG_TR = {NONE:"Geçmişi yok", LOWER:"Alt lig", PRO:"Profesyonel", INTERNATIONAL:"Uluslararası"};
+
+const $ = id => document.getElementById(id);
+let S = null; // yüklenen durum
+
+// --- CRC32 (oyunun yedek kontrol kodu: UTF-16 kodlarının alt ve üst baytı) ---
+let CRC_T = null;
+function crc(str){
+  if(!CRC_T){CRC_T=new Uint32Array(256);for(let i=0;i<256;i++){let n=i;for(let r=0;r<8;r++)n=n&1?0xEDB88320^(n>>>1):n>>>1;CRC_T[i]=n>>>0}}
+  let e=0xFFFFFFFF;
+  for(let i=0;i<str.length;i++){const n=str.charCodeAt(i);e=CRC_T[(e^n)&255]^(e>>>8);e=CRC_T[(e^(n>>>8))&255]^(e>>>8)}
+  return ((e^0xFFFFFFFF)>>>0).toString(16).padStart(8,"0");
+}
+
+async function readText(file){
+  const head = new Uint8Array(await file.slice(0,2).arrayBuffer());
+  if(head[0]===31 && head[1]===139){
+    if(typeof DecompressionStream==="undefined") throw new Error("Tarayıcın sıkıştırılmış dosyayı açamıyor. Chrome ya da Edge'in güncel sürümünü kullan.");
+    return await new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }
+  return await file.text();
+}
+
+function showError(msg){ $("error").textContent = msg; $("error").classList.remove("hidden"); }
+
+async function load(file){
+  $("error").classList.add("hidden"); $("done").classList.add("hidden"); $("ui").classList.add("hidden");
+  $("busy").classList.remove("hidden");
+  try{
+    let text = await readText(file);
+    if(text.charCodeAt(0)===0xFEFF) text = text.slice(1);
+    let o; try{ o = JSON.parse(text); }catch{ throw new Error("Bu bir WLF kariyer yedeği değil ya da dosya bozuk."); }
+    text = null;
+    if(!o || o.format!=="wlf-career" || !o.career || !o.career.manager) throw new Error("Bu dosya bir WLF kariyer yedeği değil.");
+    if(typeof o.check==="string" && crc(JSON.stringify(o.career))!==o.check) throw new Error("Yedek dosyasının kontrol kodu tutmuyor (dosya bozuk olabilir). Oyunda yeniden yedek al.");
+    const c = o.career, m = c.manager;
+    if(!m.crew || !Array.isArray(m.crew.earned)) throw new Error("Bu kariyerde teknik ekip henüz kurulmamış. Oyunda ekibini kurduktan sonra yeniden yedek al.");
+    const bg = m.background || "PRO";
+    const rules = (c.mods && c.mods.rules) || {};
+    const crewRule = rules.crew || {}, skillRule = rules.skills || {};
+    // Bonus her zaman oyunun kendi başlangıç değerine göre ölçülür
+    const baseCrew  = CREW_START[bg] ?? CREW_START.PRO;
+    const baseSkill = SKILL_START[bg] ?? 0;
+    const crewStartEntry  = m.crew.earned.find(x=>x.reason==="START");
+    const skills = m.skills || {earned:[], nodes:[]};
+    const skillStartEntry = (skills.earned||[]).find(x=>x.reason==="START");
+    const crewOther  = m.crew.earned.filter(x=>x.reason!=="START").reduce((a,x)=>a+(x.points||0),0);
+    const skillOther = (skills.earned||[]).filter(x=>x.reason!=="START").reduce((a,x)=>a+(x.points||0),0);
+    const used = Object.values(m.crew.seats||{}).reduce((a,v)=>a+(v||0),0);
+    S = {
+      o, file, bg, baseCrew, baseSkill, crewOther, skillOther, used,
+      nodes: (skills.nodes||[]).length,
+      crewExtra:  Math.max(0, (crewStartEntry ? crewStartEntry.points : baseCrew) - baseCrew),
+      skillExtra: Math.max(0, (skillStartEntry ? skillStartEntry.points : 0) - baseSkill),
+    };
+    S.crewExtra0 = S.crewExtra; S.skillExtra0 = S.skillExtra;
+    const club = (c.teams||[]).find(t=>t.id===c.userTeamId);
+    $("meta").innerHTML =
+      chip("Kulüp", club ? club.name : "—") + chip("Sezon", c.seasonYear ?? "—") + chip("Tarih", c.calendarDate ?? "—") +
+      chip("Hoca", m.name || "—") + chip("Geçmiş", BG_TR[bg] || bg) + chip("İtibar", m.reputation ?? "—") + chip("Oyun sürümü", o.game || "—");
+    $("ui").classList.remove("hidden");
+    render();
+  }catch(err){ showError(err.message || String(err)); }
+  finally{ $("busy").classList.add("hidden"); }
+}
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]));
+const chip = (k,v) => `<span class="chip">${esc(k)}: <b>${esc(v)}</b></span>`;
+
+// Oyunun formülü: koltuk = en fazla TAVAN (geçmiş + lisans + itibar). Bonus hem başlangıca hem tavana eklenir,
+// böylece oyunun kendi 10 koltuğu aynen kazanılmaya devam eder.
+const crewSeats = b => Math.min(CREW_CAP + b, S.baseCrew + b + S.crewOther);
+const gameSeats = () => Math.min(CREW_CAP, S.baseCrew + S.crewOther);
+function crewLimits(){
+  let min = 0; while(min < CREW_MAX_EXTRA && crewSeats(min) < S.used) min++; // görevdeki antrenörlerin altına inme
+  return {min, max:CREW_MAX_EXTRA};
+}
+function skillLimits(){ return {min:Math.max(0, Math.min(SKILL_MAX_EXTRA, S.nodes - SKILL_CAP)), max:SKILL_MAX_EXTRA}; }
+
+function render(){
+  const cl = crewLimits(), sl = skillLimits();
+  S.crewExtra  = Math.min(cl.max, Math.max(cl.min, S.crewExtra));
+  S.skillExtra = Math.min(sl.max, Math.max(sl.min, S.skillExtra));
+  const cb = S.crewExtra, sb = S.skillExtra, crewCap = CREW_CAP + cb;
+  $("crewBig").innerHTML = `${crewSeats(cb)}<span> koltuk · En çok: ${crewCap}</span>`;
+  $("crewBar").style.width = (100*crewSeats(cb)/(AREAS*PER_AREA)) + "%";
+  $("crewOut").value = cb;
+  $("crewMinus").disabled = cb<=cl.min; $("crewPlus").disabled = cb>=cl.max;
+  let cn = `Oyundan: ${gameSeats()}/${CREW_CAP} (geçmiş ${S.baseCrew} + lisans ve itibar ${S.crewOther}). Moddan: +${cb}. `+
+           `Oyunun kalan ${CREW_CAP-gameSeats()} koltuğu lisans ve itibarla yine gelir. Şu an ${S.used} antrenör görevde. Oyundaki tüm yerler: ${AREAS} alan × ${PER_AREA} = ${AREAS*PER_AREA}.`;
+  if(cl.min > 0) cn += ` Görevdeki antrenörler için bonus en az +${cl.min} olmalı.`;
+  $("crewNote").textContent = cn;
+
+  const gameSkill = S.baseSkill + S.skillOther, skillCap = SKILL_CAP + sb;
+  $("skillBig").innerHTML = `${gameSkill + sb}<span> puan · Alınan yetenek: ${S.nodes}/${skillCap}</span>`;
+  $("skillBar").style.width = Math.min(100, 100*(gameSkill + sb)/(BRANCHES*PER_BRANCH)) + "%";
+  $("skillOut").value = sb;
+  $("skillMinus").disabled = sb<=sl.min; $("skillPlus").disabled = sb>=sl.max;
+  let sn = `Oyundan: ${gameSkill} puan (geçmiş ${S.baseSkill} + kariyer ${S.skillOther}), oyunun sınırı ${SKILL_CAP} yetenek. Moddan: +${sb} puan ve +${sb} yetenek hakkı. `+
+           `Karakterinden açık gelen yetenekler bu sayılara girmez. Oyundaki tüm yetenekler: ${BRANCHES} dal × ${PER_BRANCH} = ${BRANCHES*PER_BRANCH}.`;
+  if(sb < S.skillExtra0) sn += " Dikkat: bonusu azaltmak alınmış yetenekleri geri almaz, sadece boştaki puanları azaltır.";
+  $("skillNote").textContent = sn;
+}
+
+function bind(id, fn){ $(id).addEventListener("click", ()=>{ if(S){ fn(); $("done").classList.add("hidden"); render(); } }); }
+["crewOut","skillOut"].forEach(id=>$(id).addEventListener("change", ()=>{ if(!S) return;
+  const v = Math.round(Number($(id).value)) || 0; if(id==="crewOut") S.crewExtra = v; else S.skillExtra = v;
+  $("done").classList.add("hidden"); render(); }));
+bind("crewMinus", ()=>S.crewExtra--);   bind("crewPlus", ()=>S.crewExtra++);
+bind("skillMinus", ()=>S.skillExtra--); bind("skillPlus", ()=>S.skillExtra++);
+bind("crewReset", ()=>S.crewExtra=0);   bind("crewMax", ()=>S.crewExtra=crewLimits().max);
+bind("skillReset", ()=>S.skillExtra=0); bind("skillMax", ()=>S.skillExtra=skillLimits().max);
+bind("allReset", ()=>{S.crewExtra=0;S.skillExtra=0;});
+bind("allMax", ()=>{S.crewExtra=crewLimits().max;S.skillExtra=skillLimits().max;});
+
+$("save").addEventListener("click", async ()=>{
+  if(!S) return;
+  const btn = $("save"); btn.disabled = true; btn.textContent = "Hazırlanıyor…";
+  try{
+    // Orijinal yedeği yeniden okuyup üzerinde değişiklik yap (sayfadaki nesneye dokunmadan)
+    let text = await readText(S.file); if(text.charCodeAt(0)===0xFEFF) text = text.slice(1);
+    const o = JSON.parse(text); text = null;
+    const c = o.career, m = c.manager;
+    // Teknik ekip: geçmişten gelen başlangıç koltukları + ekstra
+    const ce = m.crew.earned.find(x=>x.reason==="START");
+    if(ce) ce.points = S.baseCrew + S.crewExtra;
+    else m.crew.earned.unshift({reason:"START", day:c.calendarDate, points:S.baseCrew + S.crewExtra});
+    // Yetenek: geçmişten gelen başlangıç puanı + ekstra
+    m.skills = m.skills || {earned:[], nodes:[]};
+    m.skills.earned = m.skills.earned || [];
+    const se = m.skills.earned.find(x=>x.reason==="START");
+    const sp = S.baseSkill + S.skillExtra;
+    if(se){ if(sp>0) se.points = sp; else m.skills.earned.splice(m.skills.earned.indexOf(se),1); }
+    else if(sp>0) m.skills.earned.unshift({reason:"START", season:c.seasonYear, points:sp});
+    // Tavan = oyunun sınırı + bonus (bonus yoksa oyunun kendi tavanı)
+    c.mods = c.mods || {list:[], rules:{}}; c.mods.rules = c.mods.rules || {};
+    const setCap = (file, def, b) => {
+      const r = c.mods.rules[file] || {};
+      if(b > 0) r.cap = def + b; else delete r.cap;
+      if(Object.keys(r).length) c.mods.rules[file] = r; else delete c.mods.rules[file];
+    };
+    setCap("crew", CREW_CAP, S.crewExtra);
+    setCap("skills", SKILL_CAP, S.skillExtra);
+    // Yeni kontrol koduyla yedeği yeniden yaz (oyunun kendi biçiminde)
+    const careerStr = JSON.stringify(c);
+    const head = {format:o.format, version:o.version, game:o.game, schema:o.schema, savedAt:new Date().toISOString(), check:crc(careerStr)};
+    const parts = [JSON.stringify(head).slice(0,-1) + ',"career":', careerStr];
+    for(const [k,v] of Object.entries(o)){
+      if(["format","version","game","schema","savedAt","check","career"].includes(k)) continue;
+      parts.push("," + JSON.stringify(k) + ":" + JSON.stringify(v));
+    }
+    parts.push("}");
+    let blob = new Blob(parts, {type:"application/octet-stream"});
+    if(typeof CompressionStream!=="undefined") blob = await new Response(blob.stream().pipeThrough(new CompressionStream("gzip"))).blob();
+    const name = S.file.name.replace(/\.wlf$/i,"").replace(/-ayarli$/,"") + "-ayarli.wlf";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 30000);
+    $("done").innerHTML = `<b>${esc(name)}</b> indirildi.<ol><li>Oyunda Kayıtlar ekranında <b>Dosyadan yükle</b> de ve bu dosyayı seç.</li><li>Kariyer ayrı bir kayıt olarak eklenir, eski kaydın olduğu gibi kalır.</li><li>Kariyerim → Teknik ekibim ve Yetenekler sekmesinden kontrol et.</li></ol>`;
+    $("done").classList.remove("hidden");
+  }catch(err){ showError("Yedek hazırlanamadı: " + (err.message||err)); }
+  finally{ btn.disabled = false; btn.textContent = "Ayarlı yedeği indir"; }
+});
+
+const drop = $("drop"), input = $("file");
+drop.addEventListener("click", ()=>input.click());
+input.addEventListener("change", ()=>{ if(input.files[0]) load(input.files[0]); input.value=""; });
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault(); drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev, e=>{e.preventDefault(); drop.classList.remove("over");}));
+drop.addEventListener("drop", e=>{ const f=e.dataTransfer.files[0]; if(f) load(f); });
+</script>
+</body>
+</html>
