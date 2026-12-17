@@ -15,7 +15,7 @@ Kurulum gerekmez. Sayfa tarayıcında çalışır ve kayıt dosyan bilgisayarın
 | | Değişir mi? |
 |---|---|
 | Teknik ekip koltuğu | **Evet.** Seçtiğin kadar bonus koltuk eklenir (0–14). |
-| Yetenek puanı | **Evet.** Seçtiğin kadar bonus puan ve aynı sayıda ek yetenek hakkı eklenir (0–14). |
+| Yetenek puanı | **Evet.** Seçtiğin kadar bonus yetenek puanı (0–14) eklenir, yetenek sınırı da aynı miktarda artar. |
 | Oyunun kendi 10 koltuğu ve 10 yeteneği | Hayır. Lisans ve itibarla eskisi gibi kazanılır. Bonus onların yerine geçmez. |
 | Antrenörlerin ve yeteneklerin etkileri | Hayır. Oyundaki değerler aynen kalır. |
 | Alan başına en fazla 3 antrenör | Hayır, bu sınır korunur. |
@@ -31,7 +31,7 @@ Oyunda toplam 24 koltuk (8 alan × 3 antrenör) ve 24 yetenek (6 dal × 4 yetene
 ## Hangisini kullanmalıyım?
 
 - **Yeni kariyer başlatacağım, +3 yeterli:** Steam Atölyesi'ndeki **Teknik Ekip ve Yetenek Bonusu +3** modunu kullan.
-- **Devam eden bir kariyerim var** ya da **farklı bir sayı istiyorum** (0–14, koltuk ve yetenek için ayrı ayrı): bu sayfadaki **ayarlayıcıyı** kullan. Mod kurmana gerek yok. Yeni kariyerde de çalışır.
+- **Devam eden bir kariyerim var** ya da **farklı bir bonus istiyorum** (koltuk ve yetenek puanı için ayrı ayrı 0–14): bu sayfadaki **ayarlayıcıyı** kullan. Mod kurmana gerek yok. Yeni kariyerde de çalışır.
 
 ---
 
@@ -49,10 +49,10 @@ https://emir-c4n.github.io/wlf-kariyer-ayarlayici/ adresini Chrome, Edge ya da F
 `.wlf` dosyasını sayfadaki kesik çizgili kutuya sürükle. İstersen kutuya tıklayıp dosyayı seçebilirsin. Birkaç saniye içinde kulübün, sezonun ve hocanın bilgileri görünür.
 
 **4. Bonusu seç**
-- **Teknik ekip** kartında bonus koltuk sayısını seç.
-- **Yetenek puanı** kartında bonus puan sayısını seç.
+- **Teknik ekip** kartında kaç bonus koltuk istediğini seç.
+- **Yetenek puanı** kartında kaç bonus yetenek puanı istediğini seç.
 
-Sayıyı kutuya yazabilir ya da **−** ve **+** düğmelerini kullanabilirsin. **Sıfırla** o kartı oyunun kendi değerine döndürür, **Max (24)** en yükseğe çıkarır. Kartların altında oyundan ne kadar, bonustan ne kadar geldiği ayrı ayrı yazar.
+Değeri kutuya yazabilir ya da **−** ve **+** düğmelerini kullanabilirsin. **Sıfırla** o kartı oyunun kendi değerine döndürür, **Max (24)** en yükseğe çıkarır. Kartların altında oyundan ne kadar, bonustan ne kadar geldiği ayrı ayrı yazar.
 
 **5. Ayarlı yedeği indir**
 **Ayarlı yedeği indir** düğmesine bas. Dosya İndirilenler klasörüne aynı adla, sonuna `-ayarli` eklenerek iner.

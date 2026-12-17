@@ -210,7 +210,7 @@ function render(){
   $("skillOut").value = sb;
   $("skillMinus").disabled = sb<=sl.min; $("skillPlus").disabled = sb>=sl.max;
   let sn = `Oyundan: ${gameSkill} puan (geçmiş ${S.baseSkill} + kariyer ${S.skillOther}), oyunun sınırı ${SKILL_CAP} yetenek. Moddan: +${sb} puan ve +${sb} yetenek hakkı. `+
-           `Karakterinden açık gelen yetenekler bu sayılara girmez. Oyundaki tüm yetenekler: ${BRANCHES} dal × ${PER_BRANCH} = ${BRANCHES*PER_BRANCH}.`;
+           `Karakterinden açık gelen yetenekler bu puanlara ve sınıra dahil değildir. Oyundaki tüm yetenekler: ${BRANCHES} dal × ${PER_BRANCH} = ${BRANCHES*PER_BRANCH}.`;
   if(sb < S.skillExtra0) sn += " Dikkat: bonusu azaltmak alınmış yetenekleri geri almaz, sadece boştaki puanları azaltır.";
   $("skillNote").textContent = sn;
 }
